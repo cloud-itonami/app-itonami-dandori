@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-dandori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dandoriissuetracking.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-dandori")
+  (:iri-base "https://itonami.cloud/ns/dandori-issue-tracking#")
+
+  (class :dandori-issue-tracking/DandoriIssue
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/linearIdentifier :dandori-issue-tracking/title :dandori-issue-tracking/stateName :dandori-issue-tracking/priorityLevel :dandori-issue-tracking/estimatePoints :dandori-issue-tracking/isArchived])
+    (:invariant "An issue may only transition between states defined in the active workflow type; terminal states (completed, canceled) are unreachable from")
+    (:meaning "governs valid state transitions between workflow states"))
+
+  (class :dandori-issue-tracking/DandoriWorkflowState
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/stateName :dandori-issue-tracking/sortOrder :dandori-issue-tracking/isTerminal :dandori-issue-tracking/isDefault])
+    (:invariant "Priority levels are integers 0-4; higher priority issues always sort before lower priority issues within the same state.")
+    (:meaning "enforces total ordering of issues by priority level"))
+
+  (class :dandori-issue-tracking/DandoriCycle
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/cycleName :dandori-issue-tracking/startDate :dandori-issue-tracking/endDate :dandori-issue-tracking/isActive :dandori-issue-tracking/progressPercent])
+    (:invariant "Progress is computed as completed issues divided by total non-canceled issues in the cycle; unknown state names are estimated by dandori rul")
+    (:meaning "computes cycle completion percentage using dandori-specific counting rules"))
+
+  (class :dandori-issue-tracking/DandoriSlaPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/policyName :dandori-issue-tracking/targetPriority :dandori-issue-tracking/responseHours :dandori-issue-tracking/resolutionHours :dandori-issue-tracking/isActive])
+    (:invariant "An issue violates SLA when elapsed time since creation exceeds the policy's response or resolution hours without reaching the target state.")
+    (:meaning "tracks SLA compliance for issues against active policies"))
+
+  (class :dandori-issue-tracking/DandoriIngestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/sourceFormat :dandori-issue-tracking/sourceFilename :dandori-issue-tracking/ingestedAt :dandori-issue-tracking/recordCount :dandori-issue-tracking/hasErrors :dandori-issue-tracking/isParityVerified])
+    (:invariant "No issue data, ingest records, or cycle metadata may leave the user's device; all persistence is limited to localStorage.")
+    (:meaning "ensures all data remains in browser-local storage with no network transmission"))
+
+  (class :dandori-issue-tracking/DandoriEstimateScale
+    (:extends [:kotoba/Resource])
+    (:implements [:dandori-issue-tracking/DomainGovernedArtifact])
+    (:primary-key :dandori-issue-tracking/entityId)
+    (:required [:dandori-issue-tracking/entityId :dandori-issue-tracking/scaleName :dandori-issue-tracking/scaleValues :dandori-issue-tracking/isActive])
+    (:invariant "Imported data must conform to RFC 4180 CSV quoting or Linear GraphQL issues node shape; incompatible structures are rejected with descriptiv")
+    (:meaning "validates structural compatibility with Linear CSV and GraphQL JSON formats"))
+
+  (relation :dandori-issue-tracking/issueAssignedToCycle
+    (:from :dandori-issue-tracking/DandoriIssue)
+    (:to :dandori-issue-tracking/DandoriCycle)
+    (:foreign-key :dandori-issue-tracking/entityId))
+
+  (relation :dandori-issue-tracking/issueInWorkflowState
+    (:from :dandori-issue-tracking/DandoriIssue)
+    (:to :dandori-issue-tracking/DandoriWorkflowState)
+    (:foreign-key :dandori-issue-tracking/entityId))
+
+  (relation :dandori-issue-tracking/issueCoveredBySla
+    (:from :dandori-issue-tracking/DandoriIssue)
+    (:to :dandori-issue-tracking/DandoriSlaPolicy)
+    (:foreign-key :dandori-issue-tracking/entityId))
+
+  (relation :dandori-issue-tracking/ingestRecordProducedIssues
+    (:from :dandori-issue-tracking/DandoriIngestRecord)
+    (:to :dandori-issue-tracking/DandoriIssue)
+    (:foreign-key :dandori-issue-tracking/entityId))
+
+  (relation :dandori-issue-tracking/issueUsesEstimateScale
+    (:from :dandori-issue-tracking/DandoriIssue)
+    (:to :dandori-issue-tracking/DandoriEstimateScale)
+    (:foreign-key :dandori-issue-tracking/entityId))
+
+  (action :dandori-issue-tracking/import-linear-export
+    (:target :dandori-issue-tracking/DandoriIngestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues."))
+
+  (action :dandori-issue-tracking/transition-issue-state
+    (:target :dandori-issue-tracking/DandoriIssue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Move an issue to a new workflow state, validating the transition against dandori core rules."))
+
+  (action :dandori-issue-tracking/assign-issue-to-cycle
+    (:target :dandori-issue-tracking/DandoriIssue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an issue to a specific cycle for progress tracking."))
+
+  (action :dandori-issue-tracking/export-linear-format
+    (:target :dandori-issue-tracking/DandoriIngestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Export current issues back to Linear-compatible CSV or GraphQL JSON format."))
+
+  (action :dandori-issue-tracking/verify-roundtrip-parity
+    (:target :dandori-issue-tracking/DandoriIngestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a round-trip test to verify that export matches the original import format."))
+
+  (action :dandori-issue-tracking/activate-estimate-scale
+    (:target :dandori-issue-tracking/DandoriEstimateScale)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set an estimate scale as the active scale for interpreting issue estimates."))
+
+)
