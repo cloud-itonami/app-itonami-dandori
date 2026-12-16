@@ -17,6 +17,8 @@ import type {
 
 export namespace DandoriCycle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedCount'
     | 'createdAt'
     | 'cycleName'
     | 'egressPermitted'
@@ -24,17 +26,30 @@ export namespace DandoriCycle {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'progressPercent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startDate'
+    | 'totalPoints'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly issueCycles: $SingleLinkAccessor<DandoriIssue>;
+    readonly issues: $SingleLinkAccessor<DandoriIssue>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedCount'
+     */
+    readonly completedCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace DandoriCycle {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgressPercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly progressPercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartDate'
      */
     readonly startDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalPoints'
+     */
+    readonly totalPoints: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DandoriCycle extends $ObjectTypeDefinition {
     strictProps: DandoriCycle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriCycle';
-    description: 'A time-bounded work cycle used to group issues and track progress toward completion.';
+    description: 'A time-bounded work cycle (sprint) that groups issues for focused delivery.';
     displayName: 'Cycle';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface DandoriCycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issueCycles: $ObjectMetadata.Link<DandoriIssue, false>;
+      issues: $ObjectMetadata.Link<DandoriIssue, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedCount'
+       */
+      completedCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface DandoriCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgressPercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      progressPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartDate'
        */
       startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalPoints'
+       */
+      totalPoints: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

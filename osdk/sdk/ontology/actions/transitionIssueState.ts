@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionIssueState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,16 +65,28 @@ export namespace transitionIssueState {
       nullable: false;
       type: 'string';
     };
-    priorityLevel: {
-      displayName: 'PriorityLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stateName: {
       displayName: 'StateName';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     title: {
@@ -92,9 +110,11 @@ export namespace transitionIssueState {
   };
 
   /**
-   * Move an issue to a new workflow state, validating the transition against dandori core rules.
+   * Move an issue to a new workflow state, enforcing valid state transitions and updating the updatedAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -111,9 +131,13 @@ export namespace transitionIssueState {
 
     readonly linearIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateName: ActionParam.PrimitiveType<'string'>;
+    readonly priority: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stateName?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace transitionIssueState {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Move an issue to a new workflow state, validating the transition against dandori core rules.
+     * Move an issue to a new workflow state, enforcing valid state transitions and updating the updatedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionIssueState.Params,
@@ -140,12 +164,13 @@ export namespace transitionIssueState {
 }
 
 /**
- * Move an issue to a new workflow state, validating the transition against dandori core rules.
+ * Move an issue to a new workflow state, enforcing valid state transitions and updating the updatedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -154,8 +179,10 @@ export namespace transitionIssueState {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
  * @param {ActionParam.PrimitiveType<"string">} linearIdentifier
- * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
- * @param {ActionParam.PrimitiveType<"string">} stateName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [stateName]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace transitionIssueState {
 export interface transitionIssueState extends ActionDefinition<transitionIssueState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionIssueState';
-    description: 'Move an issue to a new workflow state, validating the transition against dandori core rules.';
+    description: 'Move an issue to a new workflow state, enforcing valid state transitions and updating the updatedAt timestamp.';
     displayName: 'Transition Issue State';
     modifiedEntities: {
       DandoriIssue: {

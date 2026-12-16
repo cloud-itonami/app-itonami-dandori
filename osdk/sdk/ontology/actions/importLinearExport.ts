@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace importLinearExport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,23 @@ export namespace importLinearExport {
       nullable: false;
       type: 'timestamp';
     };
-    isParityVerified: {
-      displayName: 'IsParityVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    recordCount: {
-      displayName: 'RecordCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    sourceFilename: {
-      displayName: 'SourceFilename';
+    rowCount: {
+      displayName: 'RowCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     sourceFormat: {
       displayName: 'SourceFormat';
@@ -92,9 +98,11 @@ export namespace importLinearExport {
   };
 
   /**
-   * Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues.
+   * Ingest a Linear CSV or GraphQL JSON payload, validating rows and creating or updating issues accordingly.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -109,11 +117,11 @@ export namespace importLinearExport {
 
     readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isParityVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceFilename: ActionParam.PrimitiveType<'string'>;
+    readonly rowCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly sourceFormat: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +133,7 @@ export namespace importLinearExport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues.
+     * Ingest a Linear CSV or GraphQL JSON payload, validating rows and creating or updating issues accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: importLinearExport.Params,
@@ -140,12 +148,13 @@ export namespace importLinearExport {
 }
 
 /**
- * Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues.
+ * Ingest a Linear CSV or GraphQL JSON payload, validating rows and creating or updating issues accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -153,9 +162,9 @@ export namespace importLinearExport {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [hasErrors]
  * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isParityVerified]
- * @param {ActionParam.PrimitiveType<"integer">} [recordCount]
- * @param {ActionParam.PrimitiveType<"string">} sourceFilename
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} rowCount
  * @param {ActionParam.PrimitiveType<"string">} sourceFormat
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +172,7 @@ export namespace importLinearExport {
 export interface importLinearExport extends ActionDefinition<importLinearExport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'importLinearExport';
-    description: 'Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues.';
+    description: 'Ingest a Linear CSV or GraphQL JSON payload, validating rows and creating or updating issues accordingly.';
     displayName: 'Import Linear Export';
     modifiedEntities: {
       DandoriIngestRecord: {

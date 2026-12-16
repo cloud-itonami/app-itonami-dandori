@@ -17,6 +17,7 @@ import type {
 
 export namespace DandoriWorkflowState {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,16 +25,24 @@ export namespace DandoriWorkflowState {
     | 'governanceStatus'
     | 'isDefault'
     | 'isTerminal'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sortOrder'
     | 'stateName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly issueStates: $SingleLinkAccessor<DandoriIssue>;
+    readonly issues: $SingleLinkAccessor<DandoriIssue>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +85,18 @@ export namespace DandoriWorkflowState {
      *   display name: 'IsTerminal'
      */
     readonly isTerminal: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface DandoriWorkflowState extends $ObjectTypeDefinition {
     strictProps: DandoriWorkflowState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriWorkflowState';
-    description: 'A named state in the dandori workflow type, defining the lifecycle stage an issue can occupy.';
+    description: 'A named state in the dandori workflow, defining the lifecycle stage an issue can occupy.';
     displayName: 'Workflow State';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface DandoriWorkflowState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issueStates: $ObjectMetadata.Link<DandoriIssue, false>;
+      issues: $ObjectMetadata.Link<DandoriIssue, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,6 +220,18 @@ export interface DandoriWorkflowState extends $ObjectTypeDefinition {
        *   display name: 'IsTerminal'
        */
       isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

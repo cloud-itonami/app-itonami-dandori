@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyRoundtripParity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,23 @@ export namespace verifyRoundtripParity {
       nullable: false;
       type: 'timestamp';
     };
-    isParityVerified: {
-      displayName: 'IsParityVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    recordCount: {
-      displayName: 'RecordCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    sourceFilename: {
-      displayName: 'SourceFilename';
+    rowCount: {
+      displayName: 'RowCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     sourceFormat: {
       displayName: 'SourceFormat';
@@ -92,9 +98,11 @@ export namespace verifyRoundtripParity {
   };
 
   /**
-   * Run a round-trip test to verify that export matches the original import format.
+   * Compare a previously ingested payload against a re-exported version to confirm data fidelity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -109,11 +117,11 @@ export namespace verifyRoundtripParity {
 
     readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isParityVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceFilename: ActionParam.PrimitiveType<'string'>;
+    readonly rowCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly sourceFormat: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +133,7 @@ export namespace verifyRoundtripParity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a round-trip test to verify that export matches the original import format.
+     * Compare a previously ingested payload against a re-exported version to confirm data fidelity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyRoundtripParity.Params,
@@ -140,12 +148,13 @@ export namespace verifyRoundtripParity {
 }
 
 /**
- * Run a round-trip test to verify that export matches the original import format.
+ * Compare a previously ingested payload against a re-exported version to confirm data fidelity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -153,9 +162,9 @@ export namespace verifyRoundtripParity {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [hasErrors]
  * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isParityVerified]
- * @param {ActionParam.PrimitiveType<"integer">} [recordCount]
- * @param {ActionParam.PrimitiveType<"string">} sourceFilename
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} rowCount
  * @param {ActionParam.PrimitiveType<"string">} sourceFormat
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,8 +172,8 @@ export namespace verifyRoundtripParity {
 export interface verifyRoundtripParity extends ActionDefinition<verifyRoundtripParity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyRoundtripParity';
-    description: 'Run a round-trip test to verify that export matches the original import format.';
-    displayName: 'Verify Round-Trip Parity';
+    description: 'Compare a previously ingested payload against a re-exported version to confirm data fidelity.';
+    displayName: 'Verify Roundtrip Parity';
     modifiedEntities: {
       DandoriIngestRecord: {
         created: true;

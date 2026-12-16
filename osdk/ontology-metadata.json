@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-estimate-scale": {
       "apiName": "activate-estimate-scale",
-      "description": "Set an estimate scale as the active scale for interpreting issue estimates.",
+      "description": "Set an estimate scale as the active scale, deactivating any previously active scale.",
       "displayName": "Activate Estimate Scale",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,6 +118,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "scaleName": {
           "dataType": {
             "type": "string"
@@ -151,7 +178,7 @@
     },
     "assign-issue-to-cycle": {
       "apiName": "assign-issue-to-cycle",
-      "description": "Assign an issue to a specific cycle for progress tracking.",
+      "description": "Link an issue to a specific cycle, updating cycle progress counters accordingly.",
       "displayName": "Assign Issue to Cycle",
       "operations": [
         {
@@ -160,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,12 +312,30 @@
           "required": true,
           "typeClasses": []
         },
-        "priorityLevel": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PriorityLevel",
+          "displayName": "Priority",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -291,7 +345,7 @@
           },
           "description": "",
           "displayName": "StateName",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -327,7 +381,7 @@
     },
     "export-linear-format": {
       "apiName": "export-linear-format",
-      "description": "Export current issues back to Linear-compatible CSV or GraphQL JSON format.",
+      "description": "Generate a Linear-compatible CSV or GraphQL JSON export from current issue data, recording the export digest.",
       "displayName": "Export Linear Format",
       "operations": [
         {
@@ -336,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,30 +506,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isParityVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsParityVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceFilename": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceFilename",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RowCount",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
     },
     "import-linear-export": {
       "apiName": "import-linear-export",
-      "description": "Ingest a Linear CSV or GraphQL JSON export file, creating an ingest record and populating issues.",
+      "description": "Ingest a Linear CSV or GraphQL JSON payload, validating rows and creating or updating issues accordingly.",
       "displayName": "Import Linear Export",
       "operations": [
         {
@@ -512,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -619,30 +691,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isParityVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsParityVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceFilename": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceFilename",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RowCount",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +751,7 @@
     },
     "transition-issue-state": {
       "apiName": "transition-issue-state",
-      "description": "Move an issue to a new workflow state, validating the transition against dandori core rules.",
+      "description": "Move an issue to a new workflow state, enforcing valid state transitions and updating the updatedAt timestamp.",
       "displayName": "Transition Issue State",
       "operations": [
         {
@@ -688,6 +760,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -804,12 +885,30 @@
           "required": true,
           "typeClasses": []
         },
-        "priorityLevel": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PriorityLevel",
+          "displayName": "Priority",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -819,7 +918,7 @@
           },
           "description": "",
           "displayName": "StateName",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -855,8 +954,8 @@
     },
     "verify-roundtrip-parity": {
       "apiName": "verify-roundtrip-parity",
-      "description": "Run a round-trip test to verify that export matches the original import format.",
-      "displayName": "Verify Round-Trip Parity",
+      "description": "Compare a previously ingested payload against a re-exported version to confirm data fidelity.",
+      "displayName": "Verify Roundtrip Parity",
       "operations": [
         {
           "objectTypeApiName": "DandoriIngestRecord",
@@ -864,6 +963,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -971,30 +1079,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isParityVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsParityVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceFilename": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceFilename",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RowCount",
           "required": true,
           "typeClasses": []
         },
@@ -1032,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dandori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DandoriCycle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,9 +1251,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "issueCycles",
+          "apiName": "issues",
           "cardinality": "ONE",
-          "displayName": "issueCycles",
+          "displayName": "issues",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DandoriIssue.issue-assigned-to-cycle.DandoriCycle",
           "objectTypeApiName": "DandoriIssue",
@@ -1164,7 +1264,7 @@
         "aliases": [],
         "apiName": "DandoriCycle",
         "datasources": [],
-        "description": "A time-bounded work cycle used to group issues and track progress toward completion.",
+        "description": "A time-bounded work cycle (sprint) that groups issues for focused delivery.",
         "displayName": "Cycle",
         "icon": {
           "color": "#2D72D2",
@@ -1174,6 +1274,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriCycle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CompletedCount",
+            "rid": "ri.DandoriCycle.completedCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1258,24 +1382,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.DandoriCycle.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriCycle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "progressPercent": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ProgressPercent",
-            "rid": "ri.DandoriCycle.progressPercent",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriCycle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1288,6 +1412,18 @@
             },
             "displayName": "StartDate",
             "rid": "ri.DandoriCycle.startDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalPoints": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalPoints",
+            "rid": "ri.DandoriCycle.totalPoints",
             "status": {
               "type": "active"
             },
@@ -1328,7 +1464,7 @@
     "DandoriEstimateScale": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1337,9 +1473,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "issueEstimateScales",
+          "apiName": "issues",
           "cardinality": "ONE",
-          "displayName": "issueEstimateScales",
+          "displayName": "issues",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DandoriIssue.issue-uses-estimate-scale.DandoriEstimateScale",
           "objectTypeApiName": "DandoriIssue",
@@ -1350,7 +1486,7 @@
         "aliases": [],
         "apiName": "DandoriEstimateScale",
         "datasources": [],
-        "description": "A defined estimate scale used to interpret story point values on issues.",
+        "description": "A named estimation scale used to assign story-point estimates to issues.",
         "displayName": "Estimate Scale",
         "icon": {
           "color": "#2D72D2",
@@ -1360,6 +1496,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriEstimateScale.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1432,6 +1580,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriEstimateScale.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriEstimateScale.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "scaleName": {
             "dataType": {
               "type": "string"
@@ -1490,7 +1662,7 @@
     "DandoriIngestRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1499,9 +1671,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceIssues",
+          "apiName": "ingestRecord",
           "cardinality": "MANY",
-          "displayName": "sourceIssues",
+          "displayName": "ingestRecord",
           "linkTypeRid": "ri.DandoriIngestRecord.ingest-record-produced-issues.DandoriIssue",
           "objectTypeApiName": "DandoriIssue",
           "status": "ACTIVE"
@@ -1511,7 +1683,7 @@
         "aliases": [],
         "apiName": "DandoriIngestRecord",
         "datasources": [],
-        "description": "A record of a data ingestion event from Linear CSV or GraphQL JSON export, tracking provenance and validation status.",
+        "description": "A record of a data import operation, tracking source format, row count, and validation outcome.",
         "displayName": "Ingest Record",
         "icon": {
           "color": "#2D72D2",
@@ -1521,6 +1693,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriIngestRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1605,36 +1789,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isParityVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsParityVerified",
-            "rid": "ri.DandoriIngestRecord.isParityVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RecordCount",
-            "rid": "ri.DandoriIngestRecord.recordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceFilename": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceFilename",
-            "rid": "ri.DandoriIngestRecord.sourceFilename",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriIngestRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriIngestRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rowCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RowCount",
+            "rid": "ri.DandoriIngestRecord.rowCount",
             "status": {
               "type": "active"
             },
@@ -1687,7 +1871,7 @@
     "DandoriIssue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1696,44 +1880,63 @@
       },
       "linkTypes": [
         {
-          "apiName": "cycleIssues",
+          "apiName": "cycle",
           "cardinality": "MANY",
-          "displayName": "cycleIssues",
+          "displayName": "cycle",
           "linkTypeRid": "ri.DandoriIssue.issue-assigned-to-cycle.DandoriCycle",
           "objectTypeApiName": "DandoriCycle",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stateIssues",
+          "apiName": "workflowState",
           "cardinality": "MANY",
-          "displayName": "stateIssues",
+          "displayName": "workflowState",
           "linkTypeRid": "ri.DandoriIssue.issue-in-workflow-state.DandoriWorkflowState",
           "objectTypeApiName": "DandoriWorkflowState",
           "status": "ACTIVE"
         },
         {
-          "apiName": "policyIssues",
+          "apiName": "estimateScale",
           "cardinality": "MANY",
-          "displayName": "policyIssues",
-          "linkTypeRid": "ri.DandoriIssue.issue-covered-by-sla.DandoriSlaPolicy",
+          "displayName": "estimateScale",
+          "linkTypeRid": "ri.DandoriIssue.issue-uses-estimate-scale.DandoriEstimateScale",
+          "objectTypeApiName": "DandoriEstimateScale",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredIssues",
+          "cardinality": "ONE",
+          "displayName": "coveredIssues",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DandoriSlaPolicy.sla-policy-applies-to-issue.DandoriIssue",
           "objectTypeApiName": "DandoriSlaPolicy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ingestRecords",
+          "apiName": "producedIssues",
           "cardinality": "ONE",
-          "displayName": "ingestRecords",
+          "displayName": "producedIssues",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DandoriIngestRecord.ingest-record-produced-issues.DandoriIssue",
           "objectTypeApiName": "DandoriIngestRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "scaleIssues",
-          "cardinality": "MANY",
-          "displayName": "scaleIssues",
-          "linkTypeRid": "ri.DandoriIssue.issue-uses-estimate-scale.DandoriEstimateScale",
-          "objectTypeApiName": "DandoriEstimateScale",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dandori-issue-tracking-to-repository-anchor.DandoriIssue",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dandori-issue-tracking-to-canonical-parent.DandoriIssue",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1741,7 +1944,7 @@
         "aliases": [],
         "apiName": "DandoriIssue",
         "datasources": [],
-        "description": "A single tracked work item compatible with Linear's issue data model, including identifier, title, state, priority, estimate, and cycle assignment.",
+        "description": "A single tracked issue compatible with Linear's data model, including identifier, title, priority, state, and estimation.",
         "displayName": "Issue",
         "icon": {
           "color": "#2D72D2",
@@ -1751,6 +1954,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriIssue.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1847,12 +2062,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priorityLevel": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriIssue.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "priority": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PriorityLevel",
-            "rid": "ri.DandoriIssue.priorityLevel",
+            "displayName": "Priority",
+            "rid": "ri.DandoriIssue.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriIssue.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1917,7 +2156,7 @@
     "DandoriSlaPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1926,11 +2165,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "issueSlaPolicies",
-          "cardinality": "ONE",
-          "displayName": "issueSlaPolicies",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DandoriIssue.issue-covered-by-sla.DandoriSlaPolicy",
+          "apiName": "policy",
+          "cardinality": "MANY",
+          "displayName": "policy",
+          "linkTypeRid": "ri.DandoriSlaPolicy.sla-policy-applies-to-issue.DandoriIssue",
           "objectTypeApiName": "DandoriIssue",
           "status": "ACTIVE"
         }
@@ -1939,7 +2177,7 @@
         "aliases": [],
         "apiName": "DandoriSlaPolicy",
         "datasources": [],
-        "description": "A service-level agreement policy defining response or resolution time targets for issues at a given priority.",
+        "description": "A service-level agreement policy governing response and resolution timeframes for issues.",
         "displayName": "SLA Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1949,6 +2187,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "appliesToPriority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AppliesToPriority",
+            "rid": "ri.DandoriSlaPolicy.appliesToPriority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriSlaPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2021,12 +2283,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriSlaPolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "policyName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PolicyName",
             "rid": "ri.DandoriSlaPolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriSlaPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2051,18 +2337,6 @@
             },
             "displayName": "ResponseHours",
             "rid": "ri.DandoriSlaPolicy.responseHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetPriority": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TargetPriority",
-            "rid": "ri.DandoriSlaPolicy.targetPriority",
             "status": {
               "type": "active"
             },
@@ -2103,7 +2377,7 @@
     "DandoriWorkflowState": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2112,9 +2386,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "issueStates",
+          "apiName": "issues",
           "cardinality": "ONE",
-          "displayName": "issueStates",
+          "displayName": "issues",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DandoriIssue.issue-in-workflow-state.DandoriWorkflowState",
           "objectTypeApiName": "DandoriIssue",
@@ -2125,7 +2399,7 @@
         "aliases": [],
         "apiName": "DandoriWorkflowState",
         "datasources": [],
-        "description": "A named state in the dandori workflow type, defining the lifecycle stage an issue can occupy.",
+        "description": "A named state in the dandori workflow, defining the lifecycle stage an issue can occupy.",
         "displayName": "Workflow State",
         "icon": {
           "color": "#2D72D2",
@@ -2135,6 +2409,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DandoriWorkflowState.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2219,6 +2505,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DandoriWorkflowState.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DandoriWorkflowState.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sortOrder": {
             "dataType": {
               "type": "integer"
@@ -2273,54 +2583,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dandoriIssueTrackingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dandoriIssueTrackingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dandori-issue-tracking-to-repository-anchor.DandoriIssue",
+          "objectTypeApiName": "DandoriIssue",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dandoriIssueTrackingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dandoriIssueTrackingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dandori-issue-tracking-to-canonical-parent.DandoriIssue",
+          "objectTypeApiName": "DandoriIssue",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDandori",
-    "description": "Ontology for dandori, a browser-local Linear-compatible issue tracker that ingests CSV/GraphQL exports and manages issues, workflows, priorities, estimates, cycles, and SLAs entirely actor-side.",
+    "description": "A browser-local, Linear-compatible issue tracking ontology for the itonami dapp, governing issue lifecycle, workflow states, estimation scales, SLA policies, and data ingest/export round-trip integrit",
     "displayName": "Dandori Issue Tracking Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dandori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

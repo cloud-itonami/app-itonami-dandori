@@ -17,22 +17,31 @@ import type {
 
 export namespace DandoriEstimateScale {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'scaleName'
     | 'scaleValues'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly issueEstimateScales: $SingleLinkAccessor<DandoriIssue>;
+    readonly issues: $SingleLinkAccessor<DandoriIssue>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +78,18 @@ export namespace DandoriEstimateScale {
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface DandoriEstimateScale extends $ObjectTypeDefinition {
     strictProps: DandoriEstimateScale.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriEstimateScale';
-    description: 'A defined estimate scale used to interpret story point values on issues.';
+    description: 'A named estimation scale used to assign story-point estimates to issues.';
     displayName: 'Estimate Scale';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,24 @@ export interface DandoriEstimateScale extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issueEstimateScales: $ObjectMetadata.Link<DandoriIssue, false>;
+      issues: $ObjectMetadata.Link<DandoriIssue, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +207,18 @@ export interface DandoriEstimateScale extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
