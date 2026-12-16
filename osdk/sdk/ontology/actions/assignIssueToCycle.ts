@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignIssueToCycle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,16 +65,28 @@ export namespace assignIssueToCycle {
       nullable: false;
       type: 'string';
     };
-    priorityLevel: {
-      displayName: 'PriorityLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stateName: {
       displayName: 'StateName';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     title: {
@@ -92,9 +110,11 @@ export namespace assignIssueToCycle {
   };
 
   /**
-   * Assign an issue to a specific cycle for progress tracking.
+   * Link an issue to a specific cycle, updating cycle progress counters accordingly.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -111,9 +131,13 @@ export namespace assignIssueToCycle {
 
     readonly linearIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateName: ActionParam.PrimitiveType<'string'>;
+    readonly priority: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stateName?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace assignIssueToCycle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an issue to a specific cycle for progress tracking.
+     * Link an issue to a specific cycle, updating cycle progress counters accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignIssueToCycle.Params,
@@ -140,12 +164,13 @@ export namespace assignIssueToCycle {
 }
 
 /**
- * Assign an issue to a specific cycle for progress tracking.
+ * Link an issue to a specific cycle, updating cycle progress counters accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -154,8 +179,10 @@ export namespace assignIssueToCycle {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
  * @param {ActionParam.PrimitiveType<"string">} linearIdentifier
- * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
- * @param {ActionParam.PrimitiveType<"string">} stateName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [stateName]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace assignIssueToCycle {
 export interface assignIssueToCycle extends ActionDefinition<assignIssueToCycle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignIssueToCycle';
-    description: 'Assign an issue to a specific cycle for progress tracking.';
+    description: 'Link an issue to a specific cycle, updating cycle progress counters accordingly.';
     displayName: 'Assign Issue to Cycle';
     modifiedEntities: {
       DandoriIssue: {

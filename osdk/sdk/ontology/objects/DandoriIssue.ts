@@ -3,9 +3,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DandoriCycle } from './DandoriCycle.js';
 import type { DandoriWorkflowState } from './DandoriWorkflowState.js';
+import type { DandoriEstimateScale } from './DandoriEstimateScale.js';
 import type { DandoriSlaPolicy } from './DandoriSlaPolicy.js';
 import type { DandoriIngestRecord } from './DandoriIngestRecord.js';
-import type { DandoriEstimateScale } from './DandoriEstimateScale.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,6 +23,7 @@ import type {
 
 export namespace DandoriIssue {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -29,21 +32,31 @@ export namespace DandoriIssue {
     | 'governanceStatus'
     | 'isArchived'
     | 'linearIdentifier'
-    | 'priorityLevel'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
     | 'stateName'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cycleIssues: DandoriCycle.ObjectSet;
-    readonly ingestRecords: $SingleLinkAccessor<DandoriIngestRecord>;
-    readonly policyIssues: DandoriSlaPolicy.ObjectSet;
-    readonly scaleIssues: DandoriEstimateScale.ObjectSet;
-    readonly stateIssues: DandoriWorkflowState.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveredIssues: $SingleLinkAccessor<DandoriSlaPolicy>;
+    readonly cycle: DandoriCycle.ObjectSet;
+    readonly estimateScale: DandoriEstimateScale.ObjectSet;
+    readonly producedIssues: $SingleLinkAccessor<DandoriIngestRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly workflowState: DandoriWorkflowState.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +108,21 @@ export namespace DandoriIssue {
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Priority'
+     */
+    readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +177,7 @@ export interface DandoriIssue extends $ObjectTypeDefinition {
     strictProps: DandoriIssue.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriIssue';
-    description: "A single tracked work item compatible with Linear's issue data model, including identifier, title, state, priority, estimate, and cycle assignment.";
+    description: "A single tracked issue compatible with Linear's data model, including identifier, title, priority, state, and estimation.";
     displayName: 'Issue';
     icon: {
       type: 'blueprint';
@@ -161,22 +186,30 @@ export interface DandoriIssue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cycleIssues: $ObjectMetadata.Link<DandoriCycle, true>;
-      ingestRecords: $ObjectMetadata.Link<DandoriIngestRecord, false>;
-      policyIssues: $ObjectMetadata.Link<DandoriSlaPolicy, true>;
-      scaleIssues: $ObjectMetadata.Link<DandoriEstimateScale, true>;
-      stateIssues: $ObjectMetadata.Link<DandoriWorkflowState, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveredIssues: $ObjectMetadata.Link<DandoriSlaPolicy, false>;
+      cycle: $ObjectMetadata.Link<DandoriCycle, true>;
+      estimateScale: $ObjectMetadata.Link<DandoriEstimateScale, true>;
+      producedIssues: $ObjectMetadata.Link<DandoriIngestRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      workflowState: $ObjectMetadata.Link<DandoriWorkflowState, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +261,21 @@ export interface DandoriIssue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Priority'
+       */
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

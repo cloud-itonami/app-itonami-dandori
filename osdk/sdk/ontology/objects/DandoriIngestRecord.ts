@@ -17,6 +17,7 @@ import type {
 
 export namespace DandoriIngestRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,18 +25,24 @@ export namespace DandoriIngestRecord {
     | 'governanceStatus'
     | 'hasErrors'
     | 'ingestedAt'
-    | 'isParityVerified'
-    | 'recordCount'
-    | 'sourceFilename'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rowCount'
     | 'sourceFormat'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceIssues: DandoriIssue.ObjectSet;
+    readonly ingestRecord: DandoriIssue.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +88,21 @@ export namespace DandoriIngestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsParityVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isParityVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFilename'
+     *   display name: 'RowCount'
      */
-    readonly sourceFilename: $PropType['string'] | undefined;
+    readonly rowCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface DandoriIngestRecord extends $ObjectTypeDefinition {
     strictProps: DandoriIngestRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriIngestRecord';
-    description: 'A record of a data ingestion event from Linear CSV or GraphQL JSON export, tracking provenance and validation status.';
+    description: 'A record of a data import operation, tracking source format, row count, and validation outcome.';
     displayName: 'Ingest Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,24 @@ export interface DandoriIngestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceIssues: $ObjectMetadata.Link<DandoriIssue, true>;
+      ingestRecord: $ObjectMetadata.Link<DandoriIssue, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +223,21 @@ export interface DandoriIngestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsParityVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isParityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFilename'
+       *   display name: 'RowCount'
        */
-      sourceFilename: $PropertyDef<'string', 'nullable', 'single'>;
+      rowCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

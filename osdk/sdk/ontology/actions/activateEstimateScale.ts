@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateEstimateScale {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,6 +53,18 @@ export namespace activateEstimateScale {
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     scaleName: {
       displayName: 'ScaleName';
       multiplicity: false;
@@ -74,9 +92,11 @@ export namespace activateEstimateScale {
   };
 
   /**
-   * Set an estimate scale as the active scale for interpreting issue estimates.
+   * Set an estimate scale as the active scale, deactivating any previously active scale.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -88,6 +108,10 @@ export namespace activateEstimateScale {
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly scaleName: ActionParam.PrimitiveType<'string'>;
 
@@ -101,7 +125,7 @@ export namespace activateEstimateScale {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set an estimate scale as the active scale for interpreting issue estimates.
+     * Set an estimate scale as the active scale, deactivating any previously active scale.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateEstimateScale.Params,
@@ -116,18 +140,21 @@ export namespace activateEstimateScale {
 }
 
 /**
- * Set an estimate scale as the active scale for interpreting issue estimates.
+ * Set an estimate scale as the active scale, deactivating any previously active scale.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} scaleName
  * @param {ActionParam.PrimitiveType<"string">} scaleValues
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -136,7 +163,7 @@ export namespace activateEstimateScale {
 export interface activateEstimateScale extends ActionDefinition<activateEstimateScale.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateEstimateScale';
-    description: 'Set an estimate scale as the active scale for interpreting issue estimates.';
+    description: 'Set an estimate scale as the active scale, deactivating any previously active scale.';
     displayName: 'Activate Estimate Scale';
     modifiedEntities: {
       DandoriEstimateScale: {

@@ -18,6 +18,8 @@ export {
   DandoriIssue,
   DandoriSlaPolicy,
   DandoriWorkflowState,
+  RepositoryAnchor,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

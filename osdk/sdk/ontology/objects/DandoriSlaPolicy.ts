@@ -17,24 +17,39 @@ import type {
 
 export namespace DandoriSlaPolicy {
   export type PropertyKeys =
+    | 'appliesToPriority'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'policyName'
+    | 'repositoryAnchorId'
     | 'resolutionHours'
     | 'responseHours'
-    | 'targetPriority'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly issueSlaPolicies: $SingleLinkAccessor<DandoriIssue>;
+    readonly policy: DandoriIssue.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppliesToPriority'
+     */
+    readonly appliesToPriority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,21 @@ export namespace DandoriSlaPolicy {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PolicyName'
      */
     readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,12 +116,6 @@ export namespace DandoriSlaPolicy {
      *   display name: 'ResponseHours'
      */
     readonly responseHours: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetPriority'
-     */
-    readonly targetPriority: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DandoriSlaPolicy extends $ObjectTypeDefinition {
     strictProps: DandoriSlaPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DandoriSlaPolicy';
-    description: 'A service-level agreement policy defining response or resolution time targets for issues at a given priority.';
+    description: 'A service-level agreement policy governing response and resolution timeframes for issues.';
     displayName: 'SLA Policy';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface DandoriSlaPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issueSlaPolicies: $ObjectMetadata.Link<DandoriIssue, false>;
+      policy: $ObjectMetadata.Link<DandoriIssue, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppliesToPriority'
+       */
+      appliesToPriority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,21 @@ export interface DandoriSlaPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PolicyName'
        */
       policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,12 +257,6 @@ export interface DandoriSlaPolicy extends $ObjectTypeDefinition {
        *   display name: 'ResponseHours'
        */
       responseHours: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetPriority'
-       */
-      targetPriority: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

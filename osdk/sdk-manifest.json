@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dandori-v1",
   "ontologyApiName": "cloudItonamiAppItonamiDandori",
-  "ontologySha256": "7602e97a459a4eae33b715682d954012800da87e8f9598592284ffbff5f25b04",
-  "ontologyMetadataSha256": "0c9cc2deed59a4b75b323d1d26d5ddf39125f31583148414eac35dbb51227861",
-  "sdkTreeSha256": "a41a71bcc99d81a16a4f86aad54e199754b74ae18b0207506521093e29e88e06",
-  "fileCount": 20,
+  "ontologySha256": "e154ea42848cfb601c445c9f5a98f235e1572f2b98c78bfd6581f360252fb196",
+  "ontologyMetadataSha256": "21a064d9ff16815cda855b692d10a3c6dde0cc64d60fb47a6f14544140aa961a",
+  "sdkTreeSha256": "ed5a0a5d65192ebb8af3978c6017960814320e7a707d5fcade86475b093d25dc",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "40df0fc15aca1177c9805ddd1f7a129d0eb1d17209c2289e86146821d6c702f4"
+      "sha256": "81141fe4d7a913421cfb519bc67d5267bd195b7bae1d121d3731d77059899d7f"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/activateEstimateScale.ts",
-      "sha256": "b631e0288455946125b7873697b48bdc805a38023d0757c4b9c5b969bd9f9cd9"
+      "sha256": "c2b5b8bbdb6e62deaa3e228d7747ea4861cf21f440452a09e4f57753133a3cb5"
     },
     {
       "path": "sdk/ontology/actions/assignIssueToCycle.ts",
-      "sha256": "14fc03e290ee73279284849242923c64c8d6f23737de92f9ae61feaccb3ed101"
+      "sha256": "12c2437d852f83690cbf9512e8fc84c0884bedbfd5eafc1728c803bd903b14f5"
     },
     {
       "path": "sdk/ontology/actions/exportLinearFormat.ts",
-      "sha256": "b4b909be5caa152d9f825b124b0fa0d0dca64ca1df6da9ecff733fa636667cc9"
+      "sha256": "1863ea3158863456776501ab7dbac18373ad239da8722728f76e0dd75a2b09d8"
     },
     {
       "path": "sdk/ontology/actions/importLinearExport.ts",
-      "sha256": "0f81aefe757b0edc0b5658ca8ba91b806f3f58e2593ecaf08716d9ee3392ebe0"
+      "sha256": "b6b5d7c036507f2c3a8eb39ce1ff523d186dcc8ac99542c58bd788a48d3149f2"
     },
     {
       "path": "sdk/ontology/actions/transitionIssueState.ts",
-      "sha256": "37fc9738bb007b31428ade2fac85d010394dfb097f69f2c753c9f3439a35d704"
+      "sha256": "770aec6f85c066d58f393b0e5a3e314f0f42386e6485c847ba66a80f3e3bbc70"
     },
     {
       "path": "sdk/ontology/actions/verifyRoundtripParity.ts",
-      "sha256": "1e6aa3aebacd33bed68400d356d9847da1560f493d9de6bd70917f14222014e1"
+      "sha256": "f2c80e10bc30c6f511b63f2fe17a8dcc32271ea7d35d1c121791cfb2781da772"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "11a11403f42de1edbbcd892461f538d32d04a67c6f41a4de42482aab3fa3e5e6"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "35dae8d53e4a097a64f386e6b9463cf97c1ba4b195414336ee765693f86906db"
+      "sha256": "794fdc20a57dede2ae52ec681eb432babffb88374127c52c4b7e0d369c533644"
     },
     {
       "path": "sdk/ontology/objects/DandoriCycle.ts",
-      "sha256": "a181d1703b838f60465e6b2ca8ea26760b78c2e17a9d71b26e355af9d9035326"
+      "sha256": "8c9d7dc05582a28cbf034ab1bd666755f043143138f6a2e44097ddfc8cd8e6ee"
     },
     {
       "path": "sdk/ontology/objects/DandoriEstimateScale.ts",
-      "sha256": "f6dc3bcffa12d1f6b06ea93cdd573f3a0abb90f6fe922b5693acc4aba2590163"
+      "sha256": "b01ac7157924c276132f193b002c416f38c9a593f8a7f95fb355e7856d2a3039"
     },
     {
       "path": "sdk/ontology/objects/DandoriIngestRecord.ts",
-      "sha256": "6bd18cfc7e23de404285a7bdb70648aff8dee5baafc6d5c691e2456604b8dcfd"
+      "sha256": "cb54a83781c11a5326ee91a9f177b6db13621ddc0434bc0036843267efe9a615"
     },
     {
       "path": "sdk/ontology/objects/DandoriIssue.ts",
-      "sha256": "d61a48d2fabcf6667580f49c34b88f91035df40ea7bf2130e329808a3202f31d"
+      "sha256": "fcde1b4ff4795dbd520d3af326d1df5c7511b55f5dd2811108c24b3d06a229c4"
     },
     {
       "path": "sdk/ontology/objects/DandoriSlaPolicy.ts",
-      "sha256": "e4320c70ead27751bea60c3b00cc6bbae52d5932bea1321034adb31b33cdf272"
+      "sha256": "dc36538fe167c4e1f8f0cd023fac9c7dc57d405d17a3dd5c25cdc5e211219375"
     },
     {
       "path": "sdk/ontology/objects/DandoriWorkflowState.ts",
-      "sha256": "5bfdb8af10317cb28e6961b8794afb543a461dee8a2ad8b847b4c500ff7b3220"
+      "sha256": "1e903d96b954ea143e0c4d62ee0075307b9d97dd50d1e9001954e323f58fbbbd"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9339a32924e0991ae03c519e6b25a98618efefa836cafb794074cbc1b92af206"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7cbe60eb55e5e21603620375f97401e6a23458fabda6a409b1a3039e90285a1b"
     },
     {
       "path": "sdk/ontology/queries.ts",
